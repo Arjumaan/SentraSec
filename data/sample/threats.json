@@ -1,0 +1,109 @@
+[
+    {
+        "threat_id": "th-a1b2c3d4",
+        "timestamp": "2026-01-07T09:15:32Z",
+        "threat_type": "port_scan",
+        "category": "network",
+        "severity": "high",
+        "confidence_score": 0.92,
+        "risk_score": 0.85,
+        "status": "active",
+        "source_ip": "185.220.101.42",
+        "destination_ip": "192.168.1.100",
+        "detection_method": "signature",
+        "explanation": {
+            "summary": "Detected 847 connection attempts to 523 unique ports within 60 seconds",
+            "reasons": [
+                "High port enumeration rate",
+                "Known scanner IP range"
+            ]
+        }
+    },
+    {
+        "threat_id": "th-e5f6g7h8",
+        "timestamp": "2026-01-07T08:45:18Z",
+        "threat_type": "brute_force",
+        "category": "identity",
+        "severity": "critical",
+        "confidence_score": 0.98,
+        "risk_score": 0.95,
+        "status": "investigating",
+        "source_ip": "103.45.67.89",
+        "destination_ip": "192.168.1.50",
+        "user_id": "admin",
+        "detection_method": "signature",
+        "explanation": {
+            "summary": "Detected 156 failed login attempts for admin account within 5 minutes",
+            "reasons": [
+                "Exceeds threshold of 10 attempts",
+                "Source IP from high-risk country"
+            ]
+        }
+    },
+    {
+        "threat_id": "th-i9j0k1l2",
+        "timestamp": "2026-01-07T08:22:05Z",
+        "threat_type": "c2_beaconing",
+        "category": "network",
+        "severity": "critical",
+        "confidence_score": 0.87,
+        "risk_score": 0.92,
+        "status": "active",
+        "source_ip": "192.168.1.25",
+        "destination_ip": "45.33.32.156",
+        "hostname": "workstation-15",
+        "detection_method": "anomaly_detection",
+        "explanation": {
+            "summary": "Detected periodic connections every 60 seconds with variance of 3%",
+            "reasons": [
+                "Regular interval pattern",
+                "Unknown external destination",
+                "Low data transfer"
+            ]
+        }
+    },
+    {
+        "threat_id": "th-m3n4o5p6",
+        "timestamp": "2026-01-07T07:58:41Z",
+        "threat_type": "privilege_escalation",
+        "category": "endpoint",
+        "severity": "high",
+        "confidence_score": 0.79,
+        "risk_score": 0.78,
+        "status": "contained",
+        "source_ip": "192.168.1.150",
+        "hostname": "workstation-08",
+        "user_id": "dev.user",
+        "detection_method": "ueba",
+        "explanation": {
+            "summary": "User elevated from standard to administrator privileges unexpectedly",
+            "reasons": [
+                "No change request on record",
+                "Outside maintenance window",
+                "First time elevation for this user"
+            ]
+        }
+    },
+    {
+        "threat_id": "th-q7r8s9t0",
+        "timestamp": "2026-01-07T06:30:22Z",
+        "threat_type": "lateral_movement",
+        "category": "identity",
+        "severity": "high",
+        "confidence_score": 0.85,
+        "risk_score": 0.82,
+        "status": "investigating",
+        "source_ip": "192.168.1.75",
+        "destination_ip": "192.168.1.200",
+        "user_id": "service_account",
+        "detection_method": "supervised_ml",
+        "explanation": {
+            "summary": "Service account accessed 12 new systems within 30 minutes",
+            "reasons": [
+                "Unusual access pattern",
+                "First time accessing these systems",
+                "Off-hours activity"
+            ]
+        }
+    }
+]

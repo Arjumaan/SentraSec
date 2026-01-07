@@ -1,0 +1,78 @@
+[
+    {
+        "alert_id": "alt-001a2b3c",
+        "threat_id": "th-e5f6g7h8",
+        "timestamp": "2026-01-07T08:45:20Z",
+        "title": "Brute Force Attack Detected on Admin Account",
+        "description": "156 failed login attempts detected from 103.45.67.89 targeting admin account. Confidence: 98%",
+        "severity": "critical",
+        "status": "new",
+        "assigned_to": null,
+        "recommended_actions": [
+            {
+                "action": "block_ip",
+                "description": "Block source IP 103.45.67.89",
+                "priority": 1
+            },
+            {
+                "action": "disable_account",
+                "description": "Temporarily disable admin account",
+                "priority": 2
+            },
+            {
+                "action": "investigate",
+                "description": "Review authentication logs",
+                "priority": 3
+            }
+        ]
+    },
+    {
+        "alert_id": "alt-004d5e6f",
+        "threat_id": "th-i9j0k1l2",
+        "timestamp": "2026-01-07T08:22:10Z",
+        "title": "C2 Beaconing Activity Detected",
+        "description": "Workstation-15 showing periodic outbound connections to known malicious IP. Potential malware infection.",
+        "severity": "critical",
+        "status": "acknowledged",
+        "assigned_to": "soc_analyst_1",
+        "recommended_actions": [
+            {
+                "action": "quarantine",
+                "description": "Isolate workstation-15 from network",
+                "priority": 1
+            },
+            {
+                "action": "forensics",
+                "description": "Capture memory dump and disk image",
+                "priority": 2
+            },
+            {
+                "action": "block_ip",
+                "description": "Block destination IP at firewall",
+                "priority": 3
+            }
+        ]
+    },
+    {
+        "alert_id": "alt-007g8h9i",
+        "threat_id": "th-a1b2c3d4",
+        "timestamp": "2026-01-07T09:15:35Z",
+        "title": "External Port Scan Detected",
+        "description": "High-volume port scanning activity from external IP targeting internal server.",
+        "severity": "high",
+        "status": "in_progress",
+        "assigned_to": "soc_analyst_2",
+        "recommended_actions": [
+            {
+                "action": "block_ip",
+                "description": "Block source IP at perimeter",
+                "priority": 1
+            },
+            {
+                "action": "review_firewall",
+                "description": "Review firewall rules for targeted host",
+                "priority": 2
+            }
+        ]
+    }
+]
